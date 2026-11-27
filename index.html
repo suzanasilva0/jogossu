@@ -2,43 +2,90 @@
 <html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
+    <title>Floresta das Cobras — Jogos VR</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="app">
+      <!-- Cabeçalho com título, pontuação e botão de reiniciar -->
       <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
+        <div class="title-group">
+          <span class="kicker">Ciências • Cadeia Alimentar</span>
+          <h1 id="title">Floresta das Cobras</h1>
         </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
+        <div class="top-actions">
+          <span class="pill" title="Pontuação atual">Pontos: <strong id="score">0</strong></span>
+          <span class="pill" title="Tempo de partida">Tempo: <strong id="timer">0,0s</strong></span>
+          <button id="restart" class="btn" type="button" aria-label="Reiniciar partida">Reiniciar</button>
+        </div>
       </header>
 
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
+      <!-- Painel das 3 missões do nível atual -->
+      <section class="missions-panel" aria-label="Missões do nível">
+        <div class="missions-header">
+          <strong id="level-label">Nível 1 de 2 — Missões da Floresta</strong>
+          <span id="mission-tip" class="mission-tip">Dica: coma só o que a missão pede!</span>
         </div>
+        <ul id="mission-list" class="mission-list">
+          <!-- Preenchido pelo game.js -->
+        </ul>
+      </section>
 
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
+      <!-- Faixa de explicação científica a cada acerto ou erro -->
+      <div id="feedback" class="feedback" role="status" aria-live="polite">
+        Use <strong>Virar</strong> para fazer curvas e segure <strong>Correr</strong> para acelerar!
+      </div>
+
+      <!-- Arena estilo Snake.io -->
+      <main class="arena-wrapper">
+        <canvas id="game-canvas" width="800" height="460" aria-label="Arena da floresta com cobras e bichinhos"></canvas>
+
+        <!-- Tela inicial sobreposta à arena -->
+        <div id="start-overlay" class="arena-overlay">
+          <div class="intro-card">
+            <h2>Pronto para caçar na floresta?</h2>
+            <p>
+              Guie sua cobra no estilo <strong>Snake.io</strong>! Coma apenas os invertebrados pedidos na missão ativa e desvie das paredes e das outras cobras.
+            </p>
+            <ul class="legend">
+              <li><span class="dot dot-inseto"></span> <strong>Insetos</strong> (6 patas): formiga, besouro, grilo</li>
+              <li><span class="dot dot-aranha"></span> <strong>Aracnídeos</strong> (8 patas): aranha</li>
+              <li><span class="dot dot-minhoca"></span> <strong>Anelídeos</strong> (corpo em anéis): minhoca</li>
+            </ul>
+            <button id="start-btn" class="btn btn-primary btn-large" type="button">Começar a Jogar</button>
+          </div>
         </div>
       </main>
 
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
+      <!-- Os dois botões principais pedidos: Virar e Correr -->
+      <section class="controls" aria-label="Controles da cobra">
+        <button id="btn-turn" class="control-btn control-turn" type="button">
+          <span class="control-icon" aria-hidden="true">↻</span>
+          <span>
+            <strong>Virar</strong>
+            <small>Toque ou segure (Setas ◀ ▶)</small>
+          </span>
+        </button>
+
+        <button id="btn-boost" class="control-btn control-boost" type="button">
+          <span class="control-icon" aria-hidden="true">⚡</span>
+          <span>
+            <strong>Correr</strong>
+            <small>Segure para acelerar (Espaço)</small>
+          </span>
+        </button>
+      </section>
     </div>
 
+    <!-- Janela de fim de jogo (vitória ou derrota) -->
     <div id="result" class="overlay" hidden>
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
+        <div id="result-icon" class="modal-icon" aria-hidden="true">🐍</div>
+        <h2 id="result-title">Fim de jogo!</h2>
+        <p id="result-text">Você concluiu a partida.</p>
+        <p id="result-lesson" class="lesson-box"></p>
         <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
       </div>
     </div>

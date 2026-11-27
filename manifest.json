@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "floresta-das-cobras",
+  "title": "Floresta das Cobras",
+  "author": "Su",
+  "authorClass": "9B",
+  "discipline": "Ciências",
+  "grades": ["6º", "7º", "8º", "9º"],
+  "tags": ["cadeia-alimentar", "invertebrados", "insetos", "aracnideos", "anelideos"],
+  "description": "Guie sua cobra na floresta para cumprir missões comendo insetos, aranhas e minhocas enquanto desvia de outras cobras.",
+  "instructions": "Use o botão Virar para fazer curvas na floresta e segure Correr para acelerar. Coma apenas os bichinhos pedidos na missão ativa.",
+  "duration": 3,
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-27"
 }
